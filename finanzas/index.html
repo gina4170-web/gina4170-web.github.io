@@ -168,8 +168,8 @@ function b64dec(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='
 function parseCode(code){try{var o=JSON.parse(b64dec(code.trim()));if(o&&o.u&&o.k)return o}catch(e){}return null}
 
 function loadCfg(){
-  var h=location.hash.match(/[#&]c=([A-Za-z0-9_\-]+)/);
-  if(h){var o=parseCode(h[1]);if(o){localStorage.setItem(LS_CFG,JSON.stringify(o));}history.replaceState(null,'',location.pathname);}
+  var h=location.hash.match(/[#&]c=([A-Za-z0-9_\-]+)/)||location.search.match(/[?&]c=([A-Za-z0-9_\-]+)/);
+  if(h){var o=parseCode(h[1]);if(o){localStorage.setItem(LS_CFG,JSON.stringify(o));history.replaceState(null,'',location.pathname+'?c='+h[1]);}else{history.replaceState(null,'',location.pathname);}}
   try{cfg=JSON.parse(localStorage.getItem(LS_CFG)||'null')}catch(e){cfg=null}
 }
 function showSetup(on){
@@ -310,8 +310,8 @@ $('saveBtn').onclick=save;$('fab').onclick=openSheet;$('closeSheet').onclick=clo
 $('prevM').onclick=function(){shiftMonth(-1)};$('nextM').onclick=function(){shiftMonth(1)};
 document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){show(b.dataset.v)}});
 $('reloadBtn').onclick=function(){flush().then(load);toast('Actualizando…')};
-$('resetBtn').onclick=function(){if(confirm('¿Desconectar este teléfono? Tus datos siguen en la planilla.')){localStorage.removeItem(LS_CFG);cfg=null;showSetup(true)}};
-$('setupBtn').onclick=function(){var o=parseCode($('setupCode').value);if(!o){toast('Código no válido');return}localStorage.setItem(LS_CFG,JSON.stringify(o));cfg=o;showSetup(false);start()};
+$('resetBtn').onclick=function(){if(confirm('¿Desconectar este teléfono? Tus datos siguen en la planilla.')){localStorage.removeItem(LS_CFG);cfg=null;history.replaceState(null,'',location.pathname);showSetup(true)}};
+$('setupBtn').onclick=function(){var o=parseCode($('setupCode').value);if(!o){toast('Código no válido');return}localStorage.setItem(LS_CFG,JSON.stringify(o));cfg=o;history.replaceState(null,'',location.pathname+'?c='+$('setupCode').value.trim());showSetup(false);start()};
 window.addEventListener('online',function(){flush().then(load)});
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&cfg)flush().then(load)});
 

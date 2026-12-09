@@ -2,7 +2,6 @@
   "name": "Mis Finanzas",
   "short_name": "Finanzas",
   "lang": "es-CL",
-  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f6f7f8",
